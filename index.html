@@ -313,7 +313,7 @@
   <div class="wrap">
     <div>
       <span class="available">Open to Android roles, remote or in Islamabad</span>
-      <h1><span>Muhammad</span><span>Usman Khan</span></h1>
+      <h1><span>Muhammad</span> <span>Usman Khan</span></h1>
       <p class="lede">Android developer in Islamabad. I build apps in Kotlin and Jetpack Compose, ship them to Google Play, and research Kotlin Multiplatform at LogicForge.</p>
       <div class="actions">
         <a class="btn btn-filled" href="assets/Usman_Khan_Resume.pdf" download>
@@ -433,11 +433,11 @@
         <h3>Smart Voice Memos</h3>
         <p class="tagline">Record a thought and get a clean, organized note back.</p>
         <ul>
-          <li>Records into folders, then converts speech to text</li>
-          <li>An LLM turns the raw transcript into a title, a summary and action items, while the original transcript stays editable</li>
-          <li>Coroutine-based background work keeps the Compose UI smooth at 60 FPS</li>
+          <li>Records into folders, then transcribes the audio with Whisper through the Groq API</li>
+          <li>Llama 3.3 turns the transcript into a title, a summary and action items, while the original transcript stays editable</li>
+          <li>Times mentioned in a note become reminders, scheduled as exact alarms</li>
         </ul>
-        <div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">Hilt</span><span class="chip">Coroutines</span><span class="chip">LLM API</span></div>
+        <div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Room</span><span class="chip">Coroutines</span><span class="chip">Retrofit</span><span class="chip">Groq API</span></div>
         <div class="links">
           <a class="gh" href="https://github.com/codewithuusman/Smart-Voice-memo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.6s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>View source</a>
         </div>
