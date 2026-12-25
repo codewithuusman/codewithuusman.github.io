@@ -119,6 +119,7 @@
   .work::after { content: ""; position: absolute; right: -120px; top: -120px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent 70%); pointer-events: none; }
   .work.flip .text { order: 2; }
   .work.wide { grid-template-columns: .85fr 1.15fr; }
+  .work.wide.flip { grid-template-columns: 1.15fr .85fr; }
   .work .text, .work .devices { position: relative; z-index: 1; }
   .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--mint); margin-bottom: 12px; }
   .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -269,7 +270,7 @@
     .portrait { width: min(360px, 88%); }
     .work { grid-template-columns: 1fr; padding: 36px; }
     .work.flip .text { order: 0; }
-    .work.wide { grid-template-columns: 1fr; }
+    .work.wide, .work.wide.flip { grid-template-columns: 1fr; }
     .two-col { grid-template-columns: 1fr; gap: 48px; }
     .contact { grid-template-columns: 1fr; }
   }
@@ -450,34 +451,25 @@
     </article>
 
     <!-- Voice Translator -->
-    <article class="work flip" id="translator" style="--glow: rgba(20, 184, 166, .25)">
+    <article class="work wide flip" id="translator" style="--glow: rgba(37, 99, 235, .28)">
       <div class="text">
-        <span class="status side">Personal project</span>
+        <span class="status side">Source on GitHub</span>
         <h3>Voice Translator</h3>
-        <p class="tagline">Speak in one language and get it back in another.</p>
+        <p class="tagline">Speak in one language and hear it in another, even offline.</p>
         <ul>
-          <li>Captures your speech and converts it to text</li>
-          <li>Translates into the language you choose, including Urdu</li>
-          <li>Shows the original and the translation side by side so you can check both</li>
+          <li>Detects the language you're speaking, including Urdu that comes back as Roman Urdu</li>
+          <li>Translates on the device with Google ML Kit across 13 languages, so it works without internet once the packs are downloaded</li>
+          <li>Reads the translation aloud and keeps a history with favourites</li>
         </ul>
-        <div class="chips"><span class="chip">Kotlin</span><span class="chip">Speech-to-Text</span><span class="chip">Translation API</span></div>
-        <div class="links"><span class="muted">Source code is private; demo on request</span></div>
+        <div class="chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">ML Kit</span><span class="chip">Room</span><span class="chip">SpeechRecognizer</span><span class="chip">TextToSpeech</span></div>
+        <div class="links">
+          <a class="gh" href="https://github.com/codewithuusman/voice-Translator"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.6s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>View source</a>
+        </div>
       </div>
       <div class="devices">
-        <figure>
-          <div class="phone"><div class="scr">
-            <div class="mock m-tr">
-              <div class="sb"><span>9:30</span><i></i><span>5G</span></div>
-              <div class="langs"><span class="on">English</span><span>⇄</span><span>Urdu</span></div>
-              <div class="card src"><small>You said</small><p>Where is the nearest hospital?</p></div>
-              <div class="card dst"><small>Urdu</small><p class="ur" lang="ur">قریب ترین ہسپتال کہاں ہے؟</p></div>
-              <div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:22px"></i><i style="height:34px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:40px"></i><i style="height:24px"></i><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:10px"></i></div>
-              <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg></div>
-              <div class="hint">Listening…</div>
-            </div>
-          </div></div>
-          <figcaption>Design mockup</figcaption>
-        </figure>
+        <figure class="tilt-l"><div class="phone sm"><div class="scr"><img src="assets/img/vt-home.jpg" alt="Voice Translator: home screen with language picker"></div></div><figcaption>Speak</figcaption></figure>
+        <figure><div class="phone"><div class="scr"><img src="assets/img/vt-result.jpg" alt="Voice Translator: English translated to Urdu"></div></div><figcaption>Translation</figcaption></figure>
+        <figure class="tilt-r"><div class="phone sm"><div class="scr"><img src="assets/img/vt-settings.jpg" alt="Voice Translator: settings and offline packs"></div></div><figcaption>Offline packs</figcaption></figure>
       </div>
     </article>
 
